@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
-using Iot.Device.Nmea0183;
+
 using UnitsNet;
 using UnitsNet.Units;
 

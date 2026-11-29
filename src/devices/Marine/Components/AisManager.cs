@@ -15,7 +15,7 @@ using Iot.Device.Common;
 using Iot.Device.Marine.Ais;
 using Iot.Device.Marine.Sentences;
 using Iot.Device.Marine.Sentences.AisSentences;
-using Iot.Device.Nmea0183;
+
 using Microsoft.Extensions.Logging;
 using UnitsNet;
 using NavigationStatus = Iot.Device.Marine.Ais.NavigationStatus;

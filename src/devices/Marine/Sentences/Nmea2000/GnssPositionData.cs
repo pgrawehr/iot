@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using Iot.Device.Marine.Sentences;
-using Iot.Device.Nmea0183;
+
 using UnitsNet;
 
 #pragma warning disable CS1591

@@ -6,7 +6,7 @@ using System.Collections.Generic;
 using Iot.Device.Common;
 using Iot.Device.Marine.Sentences;
 using Iot.Device.Marine.Sentences.Nmea0183;
-using Iot.Device.Nmea0183;
+
 using Microsoft.Extensions.Logging;
 
 namespace Iot.Device.Marine

@@ -7,7 +7,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 using Iot.Device.Common;
-using Iot.Device.Nmea0183;
+
 using UnitsNet;
 
 namespace Iot.Device.Marine.Sentences.Nmea0183
@@ -33,9 +33,9 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
         public override bool ReplacesOlderInstance => true;
 
         /// <summary>
-        /// The navigation status of the message
+        /// The navigation status of the message. 'A' means valid, 'V' means invalid.
         /// </summary>
-        public NavigationStatus? Status
+        public char? Status
         {
             get;
         }
@@ -82,7 +82,7 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
         /// possibly each status is related with some part of the message
         /// but this unofficial spec does not clarify it
         /// </remarks>
-        public NavigationStatus? Status2 { get; private set; }
+        public char? Status2 { get; private set; }
 
         /// <inheritdoc />
         public override string ToNmeaParameterList()
@@ -165,7 +165,7 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
             Position = new GeographicPosition();
 
             string newTime = ReadString(field);
-            NavigationStatus? status = (NavigationStatus?)ReadChar(field);
+            char? status = ReadChar(field);
             double? lat = ReadValue(field);
             CardinalDirection? latTurn = (CardinalDirection?)ReadChar(field);
             double? lon = ReadValue(field);
@@ -192,7 +192,7 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
             if (field.MoveNext())
             {
                 string val = field.Current;
-                Status2 = string.IsNullOrEmpty(val) ? null : (NavigationStatus?)val.FirstOrDefault();
+                Status2 = string.IsNullOrEmpty(val) ? null : val.FirstOrDefault();
             }
 
             DateTime = dateTime;
@@ -230,14 +230,13 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
         /// </summary>
         public RecommendedMinimumNavigationInformation(
             DateTimeOffset dateTime,
-            NavigationStatus? status,
             GeographicPosition position,
             Speed speedOverGround,
             Angle trackMadeGoodInDegreesTrue,
             Angle? magneticVariationInDegrees)
         : base(OwnTalkerId, Id, dateTime)
         {
-            Status = status;
+            Status = 'A';
             Position = position;
             SpeedOverGround = speedOverGround;
             TrackMadeGoodInDegreesTrue = trackMadeGoodInDegreesTrue;

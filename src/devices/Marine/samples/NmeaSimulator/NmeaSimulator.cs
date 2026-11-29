@@ -13,7 +13,6 @@ using System.Net.Sockets;
 using System.Threading;
 using Iot.Device;
 using Iot.Device.Common;
-using Iot.Device.Nmea0183;
 using UnitsNet;
 using CommandLine;
 using Iot.Device.Marine;
@@ -239,7 +238,7 @@ namespace Nmea.Simulator
             {
                 var data = _activeData;
                 RecommendedMinimumNavigationInformation rmc = new RecommendedMinimumNavigationInformation(DateTimeOffset.UtcNow,
-                    NavigationStatus.Valid, data.Position,
+                    data.Position,
                     data.SpeedOverGround, data.Course, null);
                 SendSentence(rmc);
 

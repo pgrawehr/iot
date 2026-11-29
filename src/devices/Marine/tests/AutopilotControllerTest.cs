@@ -314,7 +314,7 @@ namespace Iot.Device.Nmea0183.Tests
 
         private void SetPositionAndTrack(GeographicPosition position, Angle track)
         {
-            _autopilot.SentenceCache.Add(_source.Object, new RecommendedMinimumNavigationInformation(DateTimeOffset.Now, NavigationStatus.Valid,
+            _autopilot.SentenceCache.Add(_source.Object, new RecommendedMinimumNavigationInformation(DateTimeOffset.Now,
                 position, Speed.FromMetersPerSecond(10), track, Angle.FromDegrees(-2)));
         }
     }

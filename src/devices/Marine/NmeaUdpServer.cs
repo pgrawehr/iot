@@ -11,7 +11,6 @@ using System.Net.Sockets;
 using System.Runtime.InteropServices;
 using System.Threading;
 using Iot.Device.Marine.Sentences;
-using Iot.Device.Nmea0183;
 
 namespace Iot.Device.Marine
 {

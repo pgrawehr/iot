@@ -6,7 +6,6 @@ using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
-using Iot.Device.Nmea0183;
 
 #pragma warning disable CS1591
 namespace Iot.Device.Marine.Sentences.Nmea2000

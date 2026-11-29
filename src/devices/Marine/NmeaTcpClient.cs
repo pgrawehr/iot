@@ -6,7 +6,7 @@ using System.IO;
 using System.Net.Sockets;
 using System.Threading;
 using Iot.Device.Marine.Sentences;
-using Iot.Device.Nmea0183;
+
 using Microsoft.Extensions.Logging;
 
 namespace Iot.Device.Marine

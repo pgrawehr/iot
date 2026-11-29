@@ -8,7 +8,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
-using Iot.Device.Nmea0183;
+
 using UnitsNet;
 
 namespace Iot.Device.Marine.Sentences.Nmea2000

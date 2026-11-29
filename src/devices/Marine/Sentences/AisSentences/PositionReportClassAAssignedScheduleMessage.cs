@@ -2,7 +2,6 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 
 // Original code taken from https://github.com/yellowfeather/AisParser, under MIT License
-
 using Iot.Device.Marine.Ais;
 
 namespace Iot.Device.Marine.Sentences.AisSentences

@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 using Iot.Device.Common;
 using Iot.Device.Marine;
 using Iot.Device.Marine.Sentences;
-using Iot.Device.Nmea0183;
+
 using Iot.Device.Seatalk1;
 using Microsoft.Extensions.Logging;
 using UnitsNet;

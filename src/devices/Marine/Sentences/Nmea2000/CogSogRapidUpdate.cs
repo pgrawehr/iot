@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Globalization;
-using Iot.Device.Nmea0183;
+
 using UnitsNet;
 
 namespace Iot.Device.Marine.Sentences.Nmea2000

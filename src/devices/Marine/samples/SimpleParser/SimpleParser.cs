@@ -11,7 +11,7 @@ using Iot.Device.Marine;
 using Iot.Device.Marine.Sentences;
 using Iot.Device.Marine.Sentences.Nmea0183;
 using Iot.Device.Marine.Sentences.Nmea2000;
-using Iot.Device.Nmea0183;
+
 using Microsoft.Extensions.Logging;
 using UnitsNet;
 using UnitsNet.Units;

@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 using Iot.Device.Common;
 using Iot.Device.Marine.Sentences;
 using Iot.Device.Marine.Sentences.Seatalk1;
-using Iot.Device.Nmea0183;
+
 using Microsoft.Extensions.Logging;
 using UnitsNet;
 
