@@ -15,7 +15,6 @@ using Iot.Device;
 using Iot.Device.Common;
 using Iot.Device.Nmea0183;
 using Iot.Device.Nmea0183.Sentences;
-using Iot.Device.Seatalk1;
 using UnitsNet;
 using CommandLine;
 using Iot.Device.Marine;

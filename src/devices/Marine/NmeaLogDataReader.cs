@@ -3,19 +3,15 @@
 
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Text;
 using System.Threading;
 using Iot.Device.Common;
-using Iot.Device.Marine;
 using Iot.Device.Marine.Sentences;
 using Iot.Device.Marine.Sentences.Nmea0183;
-using Iot.Device.Nmea0183.Sentences;
-using Microsoft.VisualBasic;
+using Iot.Device.Nmea0183;
 
-namespace Iot.Device.Nmea0183
+namespace Iot.Device.Marine
 {
     /// <summary>
     /// This source can be used to play back a recorded log file.

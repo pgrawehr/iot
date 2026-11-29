@@ -3,21 +3,19 @@
 
 using System;
 using System.Collections.Concurrent;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading;
 using Iot.Device.Common;
-using Iot.Device.Marine;
 using Iot.Device.Marine.Sentences;
 using Iot.Device.Marine.Sentences.Nmea0183;
-using Iot.Device.Nmea0183.Sentences;
+using Iot.Device.Nmea0183;
 using Microsoft.Extensions.Logging;
 using UnitsNet;
 
-namespace Iot.Device.Nmea0183
+namespace Iot.Device.Marine
 {
     /// <summary>
     /// A delegate for updating the current position

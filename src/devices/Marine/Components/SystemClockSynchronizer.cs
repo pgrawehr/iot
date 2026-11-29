@@ -15,7 +15,7 @@ using Iot.Device.Nmea0183.Sentences;
 using Iot.Device.Rtc;
 using Microsoft.Extensions.Logging;
 
-namespace Iot.Device.Nmea0183
+namespace Iot.Device.Marine.Components
 {
     /// <summary>
     /// Synchronizes the system clock to the NMEA data stream
@@ -63,7 +63,7 @@ namespace Iot.Device.Nmea0183
                 _numberOfValidMessagesSeen++;
                 if (_numberOfValidMessagesSeen > 10)
                 {
-                    TimeSpan delta = (zda.DateTime.UtcDateTime - DateTime.UtcNow);
+                    TimeSpan delta = zda.DateTime.UtcDateTime - DateTime.UtcNow;
                     if (Math.Abs(delta.TotalSeconds) > RequiredAccuracy.TotalSeconds)
                     {
                         // The time message seems valid, but it is off by more than 10 seconds from what the system clock

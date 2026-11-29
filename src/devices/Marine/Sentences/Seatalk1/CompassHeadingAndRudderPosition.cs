@@ -3,12 +3,10 @@
 
 using System;
 using Iot.Device.Common;
-using Iot.Device.Marine;
-using Iot.Device.Nmea0183;
 using Iot.Device.Nmea0183.Sentences;
 using UnitsNet;
 
-namespace Iot.Device.Seatalk1.Messages
+namespace Iot.Device.Marine.Sentences.Seatalk1
 {
     /// <summary>
     /// Compass heading and rudder position message from autopilot

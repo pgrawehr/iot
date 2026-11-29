@@ -2,29 +2,19 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 
 using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
-using System.Device.Gpio;
-using System.Device.I2c;
-using System.Device.Spi;
-using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.IO.Ports;
 using System.Linq;
-using System.Reflection;
-using System.Text;
 using System.Threading;
-using Iot.Device.Common;
-using Iot.Device.Marine;
 using Iot.Device.Marine.Sentences;
+using Iot.Device.Marine.Sentences.Seatalk1;
 using Iot.Device.Nmea0183;
-using Iot.Device.Nmea0183.Sentences;
-using Iot.Device.Seatalk1.Messages;
+using Iot.Device.Seatalk1;
 using Microsoft.Extensions.Logging;
-using UnitsNet;
 
-namespace Iot.Device.Seatalk1
+namespace Iot.Device.Marine
 {
     /// <summary>
     /// Decodes a Seatalk1 Message stream into Nmea0183 sentences.

@@ -2,11 +2,9 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 
 using System;
-using Iot.Device.Marine;
-using Iot.Device.Nmea0183;
 using UnitsNet;
 
-namespace Iot.Device.Seatalk1.Messages
+namespace Iot.Device.Marine.Sentences.Seatalk1
 {
     /// <summary>
     /// Speed trough water (data from log instrument)

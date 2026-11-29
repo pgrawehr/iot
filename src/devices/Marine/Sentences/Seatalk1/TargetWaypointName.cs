@@ -4,10 +4,8 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using Iot.Device.Marine;
-using Iot.Device.Nmea0183;
 
-namespace Iot.Device.Seatalk1.Messages
+namespace Iot.Device.Marine.Sentences.Seatalk1
 {
     /// <summary>
     /// This message reports the last 4 characters of the next waypoint

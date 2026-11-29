@@ -3,7 +3,7 @@
 
 using System;
 
-namespace Iot.Device.Seatalk1.Messages
+namespace Iot.Device.Marine.Sentences.Seatalk1
 {
     /// <summary>
     /// Autopilot alarm flags

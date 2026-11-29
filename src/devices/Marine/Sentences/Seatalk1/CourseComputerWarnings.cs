@@ -2,12 +2,8 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Iot.Device.Seatalk1.Messages
+namespace Iot.Device.Marine.Sentences.Seatalk1
 {
     /// <summary>
     /// Course computer warnings

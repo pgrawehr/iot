@@ -345,7 +345,7 @@ namespace Iot.Device.Nmea0183
 
         /// <summary>
         /// Adds a sentence to the cache, but only to the list of sentences from this particular source,
-        /// so the message will not override the effect of a <see cref="GetLastSentence(Iot.Device.Nmea0183.SentenceId)"/> call.
+        /// so the message will not override the effect of a <see cref="GetLastSentence(SentenceId)"/> call.
         /// </summary>
         /// <param name="source">The source. Must be non-null</param>
         /// <param name="sentence">The sentence. Must be non-null</param>

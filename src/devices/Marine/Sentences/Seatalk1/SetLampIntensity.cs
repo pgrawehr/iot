@@ -3,10 +3,8 @@
 
 using System;
 using System.Collections.Generic;
-using Iot.Device.Marine;
-using Iot.Device.Nmea0183;
 
-namespace Iot.Device.Seatalk1.Messages
+namespace Iot.Device.Marine.Sentences.Seatalk1
 {
     /// <summary>
     /// Set lamp intensity message. This message can be used to instruct all devices on the bus to adjust their background light.

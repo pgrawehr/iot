@@ -14,10 +14,10 @@ using Iot.Device.Marine.Sentences;
 using Iot.Device.Nmea0183;
 using Iot.Device.Nmea0183.Sentences;
 using Iot.Device.Seatalk1;
-using Iot.Device.Seatalk1.Messages;
 using Microsoft.Extensions.Logging;
 using UnitsNet;
 using Iot.Device.Marine.Components;
+using Iot.Device.Marine.Sentences.Seatalk1;
 
 namespace Seatalk1Sample
 {

@@ -37,6 +37,8 @@
     <Compile Include="Components\Nmea2000DeviceInformation.cs" />
     <Compile Include="Components\Nmea2000DeviceListing.cs" />
     <Compile Include="Components\Nmea2000VirtualButtons.cs" />
+    <Compile Include="Components\SeatalkToNmeaConverter.cs" />
+    <Compile Include="Components\SystemClockSynchronizer.cs" />
     <Compile Include="Sentences\AisSentences\AddressedSafetyRelatedMessage.cs" />
     <Compile Include="Sentences\AisSentences\AidToNavigationReportMessage.cs" />
     <Compile Include="Sentences\AisSentences\BaseStationReportMessage.cs" />

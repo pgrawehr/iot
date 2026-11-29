@@ -2,11 +2,9 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 
 using System;
-using Iot.Device.Marine;
-using Iot.Device.Nmea0183;
 using UnitsNet;
 
-namespace Iot.Device.Seatalk1.Messages
+namespace Iot.Device.Marine.Sentences.Seatalk1
 {
     /// <summary>
     /// This message provides the apparent wind speed as measured by the wind instrument on the masthead of a sailboat.

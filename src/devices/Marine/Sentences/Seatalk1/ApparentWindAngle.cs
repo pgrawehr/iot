@@ -6,7 +6,7 @@ using System.Collections.Generic;
 using Iot.Device.Common;
 using UnitsNet;
 
-namespace Iot.Device.Seatalk1.Messages
+namespace Iot.Device.Marine.Sentences.Seatalk1
 {
     /// <summary>
     /// Apparent wind angle, as provided by the wind instrument in the masthead of a sailboat.

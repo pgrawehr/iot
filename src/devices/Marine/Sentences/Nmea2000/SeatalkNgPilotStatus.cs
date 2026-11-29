@@ -4,14 +4,10 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Iot.Device.Marine;
-using Iot.Device.Marine.Sentences.Nmea2000;
+using Iot.Device.Nmea0183.Sentences;
 
 #pragma warning disable CS1591
-namespace Iot.Device.Nmea0183.Sentences
+namespace Iot.Device.Marine.Sentences.Nmea2000
 {
     public class SeatalkNgPilotStatus : Nmea2000PackedMessage
     {

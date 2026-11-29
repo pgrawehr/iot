@@ -2,8 +2,6 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 
 using System;
-using System.Buffers.Binary;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -15,13 +13,12 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Iot.Device.Common;
-using Iot.Device.Marine;
 using Iot.Device.Marine.Sentences;
+using Iot.Device.Nmea0183;
 using Iot.Device.Nmea0183.Sentences;
 using Microsoft.Extensions.Logging;
-using UnitsNet;
 
-namespace Iot.Device.Nmea0183
+namespace Iot.Device.Marine
 {
     /// <summary>
     /// A parser that decodes YDWG NMEA2000 messages into PCDIN sequences.

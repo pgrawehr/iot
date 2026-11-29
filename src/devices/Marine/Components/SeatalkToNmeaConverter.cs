@@ -8,16 +8,15 @@ using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using Iot.Device.Common;
 using Iot.Device.Marine;
-using Iot.Device.Marine.Components;
 using Iot.Device.Marine.Sentences;
 using Iot.Device.Marine.Sentences.Nmea0183;
+using Iot.Device.Marine.Sentences.Seatalk1;
 using Iot.Device.Nmea0183;
 using Iot.Device.Nmea0183.Sentences;
-using Iot.Device.Seatalk1.Messages;
 using Microsoft.Extensions.Logging;
 using UnitsNet;
 
-namespace Iot.Device.Seatalk1
+namespace Iot.Device.Marine.Components
 {
     /// <summary>
     /// Seatalk to NMEA-0183 converter for autopilot and wind messages.
@@ -263,7 +262,7 @@ namespace Iot.Device.Seatalk1
                 return true;
             }
 
-            convertedSentence = default(T);
+            convertedSentence = default;
             return false;
         }
 

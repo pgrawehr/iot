@@ -3,7 +3,7 @@
 
 using System;
 
-namespace Iot.Device.Nmea0183
+namespace Iot.Device.Marine
 {
     /// <summary>
     /// Represents a NMEA0183 sentence identifier.

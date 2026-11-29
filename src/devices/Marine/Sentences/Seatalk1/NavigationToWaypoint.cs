@@ -3,11 +3,9 @@
 
 using System;
 using System.Collections.Generic;
-using Iot.Device.Marine;
-using Iot.Device.Nmea0183;
 using UnitsNet;
 
-namespace Iot.Device.Seatalk1.Messages
+namespace Iot.Device.Marine.Sentences.Seatalk1
 {
     /// <summary>
     /// Navigation-to-waypoint message from a navigation computer

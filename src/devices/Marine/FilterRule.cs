@@ -127,7 +127,7 @@ namespace Iot.Device.Marine
                     }
                 }
 
-                if (SentenceId != Iot.Device.Nmea0183.SentenceId.Any)
+                if (SentenceId != SentenceId.Any)
                 {
                     if (SentenceId != sentence.SentenceId)
                     {
