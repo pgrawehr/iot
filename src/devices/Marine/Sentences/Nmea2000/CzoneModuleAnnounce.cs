@@ -11,7 +11,6 @@ using System.Threading.Tasks;
 using Iot.Device.Common;
 using Iot.Device.Marine.Components;
 using Iot.Device.Nmea0183;
-using Iot.Device.Nmea0183.Sentences;
 
 namespace Iot.Device.Marine.Sentences.Nmea2000
 {

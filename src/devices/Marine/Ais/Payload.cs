@@ -4,7 +4,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Iot.Device.Nmea0183.Ais
+namespace Iot.Device.Marine.Ais
 {
     /// <summary>
     /// Represents the payload part of an AIS message, in form of a bit-string (a string containing only the values "0" or "1")

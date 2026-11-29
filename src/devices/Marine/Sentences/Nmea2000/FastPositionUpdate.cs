@@ -9,7 +9,6 @@ using System.Text;
 using System.Threading.Tasks;
 using Iot.Device.Common;
 using Iot.Device.Nmea0183;
-using Iot.Device.Nmea0183.Sentences;
 using UnitsNet;
 
 namespace Iot.Device.Marine.Sentences.Nmea2000

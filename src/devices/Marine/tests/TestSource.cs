@@ -4,7 +4,6 @@
 using System;
 using Iot.Device.Marine;
 using Iot.Device.Marine.Sentences;
-using Iot.Device.Nmea0183.Sentences;
 
 namespace Iot.Device.Nmea0183.Tests
 {

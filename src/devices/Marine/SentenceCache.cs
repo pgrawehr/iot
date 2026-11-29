@@ -11,11 +11,11 @@ using Iot.Device.Common;
 using Iot.Device.Marine;
 using Iot.Device.Marine.Sentences;
 using Iot.Device.Marine.Sentences.Nmea0183;
-using Iot.Device.Nmea0183.Sentences;
+using Iot.Device.Marine.Sentences.Nmea2000;
 using Microsoft.Extensions.Logging;
 using UnitsNet;
 
-namespace Iot.Device.Nmea0183
+namespace Iot.Device.Marine
 {
     /// <summary>
     /// Caches the last sentence(s) of each type for later retrieval.

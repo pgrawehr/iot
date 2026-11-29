@@ -2,20 +2,16 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 
 // Original code taken from https://github.com/yellowfeather/AisParser, under MIT License
+
 using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Text;
 using Iot.Device.Common;
-using Iot.Device.Marine;
 using Iot.Device.Marine.Components;
 using Iot.Device.Marine.Sentences;
-using Iot.Device.Nmea0183.Sentences;
 using Microsoft.Extensions.Logging;
 
-namespace Iot.Device.Nmea0183.Ais
+namespace Iot.Device.Marine.Ais
 {
     /// <summary>
     /// This is the low-level AIS message decoder.

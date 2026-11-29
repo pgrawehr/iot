@@ -1,17 +1,10 @@
 ﻿// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 
-using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Iot.Device.Marine;
 using Iot.Device.Marine.Sentences;
-using Iot.Device.Nmea0183.Sentences;
 
-namespace Iot.Device.Nmea0183
+namespace Iot.Device.Marine
 {
     /// <summary>
     /// Class creates an NMEA parser on demand. A parser transforms the input into a sequence of <see cref="TalkerSentence"/>

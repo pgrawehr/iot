@@ -10,7 +10,6 @@ using System.Text;
 using System.Threading.Tasks;
 using Iot.Device.Marine.Sentences;
 using Iot.Device.Nmea0183;
-using Iot.Device.Nmea0183.Sentences;
 using Microsoft.Extensions.Logging;
 using UnitsNet;
 

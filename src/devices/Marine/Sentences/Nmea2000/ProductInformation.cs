@@ -6,7 +6,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using Iot.Device.Nmea0183;
-using Iot.Device.Nmea0183.Sentences;
 
 namespace Iot.Device.Marine.Sentences.Nmea2000
 {

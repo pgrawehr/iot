@@ -1,7 +1,7 @@
 ﻿// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 
-namespace Iot.Device.Nmea0183.Ais
+namespace Iot.Device.Marine.Ais
 {
     /// <summary>
     /// Returned when trying to identify the type of MMSI. A normal 9-digit MMSI is a ship, one that starts

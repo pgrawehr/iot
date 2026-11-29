@@ -3,7 +3,6 @@
 
 using System;
 using Iot.Device.Common;
-using Iot.Device.Nmea0183.Sentences;
 using UnitsNet;
 
 namespace Iot.Device.Marine.Sentences.Seatalk1

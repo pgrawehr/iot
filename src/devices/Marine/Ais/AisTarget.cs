@@ -5,9 +5,9 @@ using System;
 using System.Globalization;
 using Iot.Device.Common;
 using Iot.Device.Marine.Components;
-using Iot.Device.Nmea0183.AisSentences;
+using Iot.Device.Marine.Sentences.AisSentences;
 
-namespace Iot.Device.Nmea0183.Ais
+namespace Iot.Device.Marine.Ais
 {
     /// <summary>
     /// Abstract base class for all types of AIS targets

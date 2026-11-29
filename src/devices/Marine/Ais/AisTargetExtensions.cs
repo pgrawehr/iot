@@ -9,7 +9,7 @@ using Iot.Device.Common;
 using UnitsNet;
 using UnitsNet.Units;
 
-namespace Iot.Device.Nmea0183.Ais
+namespace Iot.Device.Marine.Ais
 {
     /// <summary>
     /// Extension methods on AIS targets
@@ -246,7 +246,7 @@ namespace Iot.Device.Nmea0183.Ais
         /// <returns>A <see cref="Ship"/> instance with the estimated position and course</returns>
         /// <exception cref="ArgumentOutOfRangeException">Stepsize is not positive</exception>
         /// <remarks>The reference time is the position/time the last report was received from this ship. To be able to compare two ships, the
-        /// times still need to be aligned. Use the overload <see cref="EstimatePosition(Iot.Device.Nmea0183.Ais.MovingTarget,System.DateTimeOffset,System.TimeSpan)"/> if you
+        /// times still need to be aligned. Use the overload <see cref="EstimatePosition(Iot.Device.Marine.Ais.MovingTarget,System.DateTimeOffset,System.TimeSpan)"/> if you
         /// want to estimate the ship position at a certain position in time.</remarks>
         public static MovingTarget EstimatePosition(this MovingTarget ship, TimeSpan extrapolationTime, TimeSpan stepSize)
         {

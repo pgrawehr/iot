@@ -10,15 +10,14 @@ using System.Text;
 using System.Threading;
 using Iot.Device.Common;
 using Iot.Device.Marine;
+using Iot.Device.Marine.Ais;
 using Iot.Device.Marine.Components;
 using Iot.Device.Marine.Sentences;
-using Iot.Device.Nmea0183.Ais;
-using Iot.Device.Nmea0183.Sentences;
 using Microsoft.VisualStudio.CodeCoverage;
 using Shouldly;
 using UnitsNet;
 using Xunit;
-using NavigationStatus = Iot.Device.Nmea0183.Ais.NavigationStatus;
+using NavigationStatus = Iot.Device.Marine.Ais.NavigationStatus;
 
 namespace Iot.Device.Nmea0183.Tests.Ais
 {

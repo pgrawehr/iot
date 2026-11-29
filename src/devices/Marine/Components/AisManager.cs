@@ -12,14 +12,13 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Iot.Device.Common;
+using Iot.Device.Marine.Ais;
 using Iot.Device.Marine.Sentences;
+using Iot.Device.Marine.Sentences.AisSentences;
 using Iot.Device.Nmea0183;
-using Iot.Device.Nmea0183.Ais;
-using Iot.Device.Nmea0183.AisSentences;
-using Iot.Device.Nmea0183.Sentences;
 using Microsoft.Extensions.Logging;
 using UnitsNet;
-using NavigationStatus = Iot.Device.Nmea0183.Ais.NavigationStatus;
+using NavigationStatus = Iot.Device.Marine.Ais.NavigationStatus;
 
 namespace Iot.Device.Marine.Components
 {

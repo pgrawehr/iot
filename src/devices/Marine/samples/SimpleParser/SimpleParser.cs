@@ -12,12 +12,11 @@ using Iot.Device.Marine.Sentences;
 using Iot.Device.Marine.Sentences.Nmea0183;
 using Iot.Device.Marine.Sentences.Nmea2000;
 using Iot.Device.Nmea0183;
-using Iot.Device.Nmea0183.Sentences;
 using Microsoft.Extensions.Logging;
 using UnitsNet;
 using UnitsNet.Units;
 
-namespace Iot.Device.Nmea0183.Samples
+namespace Iot.Device.Marine.Samples
 {
     internal class Program
     {

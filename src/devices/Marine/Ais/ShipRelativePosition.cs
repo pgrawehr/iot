@@ -4,7 +4,7 @@
 using System;
 using UnitsNet;
 
-namespace Iot.Device.Nmea0183.Ais
+namespace Iot.Device.Marine.Ais
 {
     /// <summary>
     /// Contains comparative position information between two ships, such as distance, bearing or estimated time to closest encounter.

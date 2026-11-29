@@ -4,7 +4,7 @@
 using Iot.Device.Common;
 using UnitsNet;
 
-namespace Iot.Device.Nmea0183.Ais
+namespace Iot.Device.Marine.Ais
 {
     /// <summary>
     /// An Aid-To-Navigation or AtoN target.

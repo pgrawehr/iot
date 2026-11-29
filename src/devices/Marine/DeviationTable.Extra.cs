@@ -5,7 +5,7 @@ using System;
 using System.Globalization;
 using System.Xml.Serialization;
 
-namespace Iot.Device.Nmea0183
+namespace Iot.Device.Marine
 {
     public partial class DeviationPoint : IEquatable<DeviationPoint>
     {

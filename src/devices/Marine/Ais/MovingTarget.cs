@@ -3,7 +3,7 @@
 
 using UnitsNet;
 
-namespace Iot.Device.Nmea0183.Ais
+namespace Iot.Device.Marine.Ais
 {
     /// <summary>
     /// Base class for moving targets

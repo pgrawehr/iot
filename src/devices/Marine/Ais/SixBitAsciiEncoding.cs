@@ -2,11 +2,12 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 
 // Original code taken from https://github.com/yellowfeather/AisParser, under MIT License
+
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Iot.Device.Nmea0183.Ais
+namespace Iot.Device.Marine.Ais
 {
     /// <summary>
     /// Converts an input character string to six-bit ascii, as used in AIS string fields.

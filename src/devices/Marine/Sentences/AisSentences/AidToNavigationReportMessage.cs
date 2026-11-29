@@ -2,10 +2,10 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 
 // Original code taken from https://github.com/yellowfeather/AisParser, under MIT License
-using System;
-using Iot.Device.Nmea0183.Ais;
 
-namespace Iot.Device.Nmea0183.AisSentences
+using Iot.Device.Marine.Ais;
+
+namespace Iot.Device.Marine.Sentences.AisSentences
 {
     internal record AidToNavigationReportMessage : AisMessage
     {

@@ -8,7 +8,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Iot.Device.Nmea0183;
-using Iot.Device.Nmea0183.Sentences;
 
 #pragma warning disable CS1591
 namespace Iot.Device.Marine.Sentences.Nmea2000

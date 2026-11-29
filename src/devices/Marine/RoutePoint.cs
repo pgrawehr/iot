@@ -2,13 +2,11 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 
 using System;
-using System.Collections.Generic;
-using System.Text;
 using Iot.Device.Common;
 using Iot.Device.Marine.Sentences.Nmea0183;
 using UnitsNet;
 
-namespace Iot.Device.Nmea0183
+namespace Iot.Device.Marine
 {
     /// <summary>
     /// A point along a route. This is used to construct <see cref="RoutePart"/> and <see cref="Waypoint"/> sentences

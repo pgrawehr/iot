@@ -2,9 +2,9 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 
 using System;
-using Iot.Device.Nmea0183.AisSentences;
+using Iot.Device.Marine.Sentences.AisSentences;
 
-namespace Iot.Device.Nmea0183.Ais
+namespace Iot.Device.Marine.Ais
 {
     internal class AisMessageFactory
     {

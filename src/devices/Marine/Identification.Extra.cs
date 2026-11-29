@@ -3,7 +3,7 @@
 
 using System;
 
-namespace Iot.Device.Nmea0183
+namespace Iot.Device.Marine
 {
     /// <summary>
     /// Identifies a ship or radio station by its name, callsign or MMSI

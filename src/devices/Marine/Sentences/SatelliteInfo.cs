@@ -3,7 +3,7 @@
 
 using UnitsNet;
 
-namespace Iot.Device.Nmea0183.Sentences
+namespace Iot.Device.Marine.Sentences
 {
     /// <summary>
     /// Information about a satellite, part of a satellite constellation

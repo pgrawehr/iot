@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using Iot.Device.Common;
-using Iot.Device.Nmea0183.Ais;
+using Iot.Device.Marine.Ais;
 using Shouldly;
 using UnitsNet;
 using Xunit;

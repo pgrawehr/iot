@@ -3,9 +3,9 @@
 
 // Original code taken from https://github.com/yellowfeather/AisParser, under MIT License
 using System;
-using Iot.Device.Nmea0183.Ais;
+using Iot.Device.Marine.Ais;
 
-namespace Iot.Device.Nmea0183.AisSentences
+namespace Iot.Device.Marine.Sentences.AisSentences
 {
     internal record AddressedSafetyRelatedMessage : AisMessage
     {

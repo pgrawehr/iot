@@ -4,8 +4,8 @@
 // Original code taken from https://github.com/yellowfeather/AisParser, under MIT License
 using Iot.Device.Common;
 using Iot.Device.Marine;
-using Iot.Device.Nmea0183.Ais;
-using Iot.Device.Nmea0183.AisSentences;
+using Iot.Device.Marine.Ais;
+using Iot.Device.Marine.Sentences.AisSentences;
 using Shouldly;
 using UnitsNet;
 using Xunit;

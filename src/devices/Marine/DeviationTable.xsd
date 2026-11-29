@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- Schema for compass calibration data xml. 
 Regenerate the code with
-xsd DeviationTable.xsd /c /namespace:Iot.Device.Nmea0183 /order
+xsd DeviationTable.xsd /c /namespace:Iot.Device.Marine /order
 -->
 <xs:schema id="DeviationTable"
     targetNamespace="http://tempuri.org/DeviationTable.xsd"

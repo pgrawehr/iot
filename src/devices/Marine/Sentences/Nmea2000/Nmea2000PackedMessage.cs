@@ -5,14 +5,10 @@ using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Numerics;
 using System.Runtime.CompilerServices;
-using Iot.Device.Marine;
-using Iot.Device.Marine.Sentences;
-using Iot.Device.Marine.Sentences.Nmea2000;
 
 #pragma warning disable CS1591
-namespace Iot.Device.Nmea0183.Sentences
+namespace Iot.Device.Marine.Sentences.Nmea2000
 {
     /// <summary>
     /// Special NMEA0183 message used to pass NMEA2000 messages over NMEA0183.

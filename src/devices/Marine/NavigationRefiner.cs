@@ -4,18 +4,16 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading;
 using Iot.Device.Common;
-using Iot.Device.Marine;
 using Iot.Device.Marine.Components;
 using Iot.Device.Marine.Sentences;
 using Iot.Device.Marine.Sentences.Nmea0183;
-using Iot.Device.Nmea0183.Sentences;
+using Iot.Device.Nmea0183;
 using Microsoft.Extensions.Logging;
 using UnitsNet;
 
-namespace Iot.Device.Nmea0183
+namespace Iot.Device.Marine
 {
     /// <summary>
     /// This class optimizes the navigation sequences, given an input and an output stream.
@@ -24,6 +22,7 @@ namespace Iot.Device.Nmea0183
     /// sequences based on input waypoints.
     /// It can be used to control an autopilot, or to feed a display with more accurate navigation data.
     /// </summary>
+    // TODO: This should derive from NmeaComponent.
     public sealed class NavigationRefiner : IDisposable
     {
         // Every nth iteration log the output (i.e. no route. This will repeat frequently, since normally

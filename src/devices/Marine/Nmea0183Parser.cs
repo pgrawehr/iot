@@ -3,7 +3,6 @@
 
 using System.IO;
 using Iot.Device.Marine.Sentences;
-using Iot.Device.Nmea0183;
 
 namespace Iot.Device.Marine
 {

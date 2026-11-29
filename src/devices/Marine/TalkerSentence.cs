@@ -12,7 +12,6 @@ using Iot.Device.Marine.Sentences.Nmea0183;
 using Iot.Device.Marine.Sentences.Nmea2000;
 using Iot.Device.Marine.Sentences.Seatalk1;
 using Iot.Device.Nmea0183;
-using Iot.Device.Nmea0183.Sentences;
 
 namespace Iot.Device.Marine
 {
