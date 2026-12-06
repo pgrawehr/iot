@@ -12,7 +12,7 @@ using UnitsNet;
 using Xunit;
 using Xunit.Abstractions;
 
-namespace Iot.Device.Nmea0183.Tests
+namespace Iot.Device.Marine.Tests
 {
     public class NmeaParserTest
     {
@@ -34,7 +34,7 @@ namespace Iot.Device.Nmea0183.Tests
             byte[] bytes = encoding.GetBytes(sentence);
 
             // Check this does not contain any character values above 255
-            Assert.DoesNotContain(bytes, x => ((int)x >= 256));
+            Assert.DoesNotContain(bytes, x => x >= 255);
 
             MemoryStream memory = new MemoryStream(bytes);
             StreamReader r = new StreamReader(memory, encoding);

@@ -6,7 +6,7 @@ using Iot.Device.Marine.Ais;
 using Shouldly;
 using Xunit;
 
-namespace Iot.Device.Nmea0183.Tests.Ais
+namespace Iot.Device.Marine.Tests.Ais
 {
     public class ParserTests
     {

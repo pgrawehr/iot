@@ -60,12 +60,12 @@ namespace Iot.Device.Marine.Sentences
         }
 
         /// <summary>
-        /// The talker (sender) of this message
+        /// The talker (sender) of this message.
         /// </summary>
         public TalkerId TalkerId
         {
             get;
-            init;
+            set;
         }
 
         /// <summary>

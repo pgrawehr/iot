@@ -9,7 +9,7 @@ using Iot.Device.Common;
 using UnitsNet;
 using Xunit;
 
-namespace Iot.Device.Nmea0183.Tests
+namespace Iot.Device.Marine.Tests
 {
     public class DistAndDirTests
     {
@@ -21,7 +21,7 @@ namespace Iot.Device.Nmea0183.Tests
         private double RandomLatitude(Random r)
         {
             double v = r.NextDouble();
-            return (v * 160) - 80;
+            return v * 160 - 80;
         }
 
         /// <summary>
@@ -32,7 +32,7 @@ namespace Iot.Device.Nmea0183.Tests
         private double RandomLongitude(Random r)
         {
             double v = r.NextDouble();
-            return (v * 360) - 180;
+            return v * 360 - 180;
         }
 
         // Really random values would point out problems, but there are some input values True cause the test to fail
@@ -190,9 +190,9 @@ namespace Iot.Device.Nmea0183.Tests
             double dl_i;
             double alt, lat, lon;
 
-            db_i = (Math.Cos(Math.PI / 180.0 * dblAngle) * (dblDist)) / GreatCircle.MetersPerDegreeeLatitude;
+            db_i = Math.Cos(Math.PI / 180.0 * dblAngle) * dblDist / GreatCircle.MetersPerDegreeeLatitude;
             lat = originalPosition.Latitude + db_i;
-            dl_i = (Math.Sin(Math.PI / 180.0 * dblAngle) * (dblDist)) / (GreatCircle.MetersPerDegreeLongitude * (Math.Abs(Math.Cos(lat * Math.PI / 180.0))));
+            dl_i = Math.Sin(Math.PI / 180.0 * dblAngle) * dblDist / (GreatCircle.MetersPerDegreeLongitude * Math.Abs(Math.Cos(lat * Math.PI / 180.0)));
             lon = originalPosition.Longitude + dl_i;
             alt = originalPosition.EllipsoidalHeight;
             return new GeographicPosition(lat, lon, alt);

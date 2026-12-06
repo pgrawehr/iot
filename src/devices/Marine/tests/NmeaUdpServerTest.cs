@@ -9,7 +9,7 @@ using Iot.Device.Marine.Sentences.Nmea0183;
 using UnitsNet;
 using Xunit;
 
-namespace Iot.Device.Nmea0183.Tests
+namespace Iot.Device.Marine.Tests
 {
     public class NmeaUdpServerTest : IDisposable
     {

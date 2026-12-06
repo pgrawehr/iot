@@ -5,7 +5,7 @@ using System;
 using System.Globalization;
 using System.Threading;
 
-namespace Iot.Device.Nmea0183.Tests
+namespace Iot.Device.Marine.Tests
 {
     public sealed class SetCultureForTest : IDisposable
     {

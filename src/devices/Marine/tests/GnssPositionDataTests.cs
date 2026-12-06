@@ -8,7 +8,7 @@ using Iot.Device.Marine.Sentences.Nmea2000;
 using UnitsNet;
 using Xunit;
 
-namespace Iot.Device.Nmea0183.Tests
+namespace Iot.Device.Marine.Tests
 {
     public class GnssPositionDataTests : IDisposable
     {
@@ -147,12 +147,12 @@ namespace Iot.Device.Nmea0183.Tests
             Assert.InRange(Math.Abs((decoded.PositionDateTimeUtc!.Value - expectedTime).TotalSeconds), 0, 1);
 
             // Expected latitude: 53 deg 52.0921 min = 53 + 52.0921/60
-            double expectedLatitude = 53.0 + (52.0921 / 60.0);
+            double expectedLatitude = 53.0 + 52.0921 / 60.0;
             Assert.NotNull(decoded.Latitude);
             Assert.InRange(Math.Abs(decoded.Latitude!.Value - expectedLatitude), 0, 0.0001);
 
             // Expected longitude: 8 deg 42.9988 min = 8 + 42.9988/60
-            double expectedLongitude = 8.0 + (42.9988 / 60.0);
+            double expectedLongitude = 8.0 + 42.9988 / 60.0;
             Assert.NotNull(decoded.Longitude);
             Assert.InRange(Math.Abs(decoded.Longitude!.Value - expectedLongitude), 0, 0.0001);
 

@@ -16,7 +16,7 @@ using Iot.Device.Marine.Sentences.Nmea2000;
 using UnitsNet;
 using Xunit;
 
-namespace Iot.Device.Nmea0183.Tests
+namespace Iot.Device.Marine.Tests
 {
     public class Nmea2000Tests
     {
@@ -179,8 +179,8 @@ namespace Iot.Device.Nmea0183.Tests
             msg.Parameters.AddRange(decl!.FieldDeclarations);
             msg.Parameters[0].Value = (int)ManufacturerCode.Raymarine;
             msg.Parameters[2].Value = (int)IndustryCode.Marine;
-            msg.Parameters[3].Value = (int)64; // Set to auto
-            msg.Parameters[4].Value = (int)0;
+            msg.Parameters[3].Value = 64; // Set to auto
+            msg.Parameters[4].Value = 0;
 
             var reply = msg.CreateAck();
             Assert.Equal(0, reply.PgnErrorCode);

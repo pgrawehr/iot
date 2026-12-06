@@ -3,11 +3,8 @@
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading;
 using Iot.Device.Common;
-using Iot.Device.Marine;
 using Iot.Device.Marine.Components;
 using Iot.Device.Marine.Sentences;
 using Iot.Device.Marine.Sentences.Nmea0183;
@@ -15,19 +12,18 @@ using Moq;
 using UnitsNet;
 using Xunit;
 
-namespace Iot.Device.Nmea0183.Tests
+namespace Iot.Device.Marine.Tests
 {
-    public sealed class AutopilotControllerTest : IDisposable
+    public sealed class NavigationRefinerTest : IDisposable
     {
         private NavigationRefiner _autopilot;
-        private Mock<NmeaSinkAndSource> _source;
-        private Mock<NmeaSinkAndSource> _output;
+        private List<NmeaSentence> _output;
 
-        public AutopilotControllerTest()
+        public NavigationRefinerTest()
         {
-            _source = new Mock<NmeaSinkAndSource>(MockBehavior.Loose, "Input");
-            _output = new Mock<NmeaSinkAndSource>(MockBehavior.Strict, "Output");
-            _autopilot = new NavigationRefiner(_source.Object, _output.Object);
+            _output = new List<NmeaSentence>();
+            _autopilot = new NavigationRefiner(null, "NavigationRefiner", TalkerId.ElectronicChartDisplayAndInformationSystem, null);
+            _autopilot.OnNewSequence += (source, sentence) => _output.Add(sentence);
         }
 
         public void Dispose()
@@ -52,9 +48,9 @@ namespace Iot.Device.Nmea0183.Tests
         [Fact]
         public void StartAndStopThread()
         {
-            _autopilot.Start();
+            _autopilot.StartDecode();
             Assert.True(_autopilot.Running);
-            _autopilot.Stop();
+            _autopilot.StopDecode();
             Assert.False(_autopilot.Running);
         }
 
@@ -97,25 +93,16 @@ namespace Iot.Device.Nmea0183.Tests
             };
 
             DateTimeOffset now = new DateTimeOffset(2020, 05, 31, 18, 37, 58, 833, TimeSpan.Zero);
-            _output.Setup(x => x.SendSentences(It.IsNotNull<IEnumerable<NmeaSentence>>())).Callback<IEnumerable<NmeaSentence>>(
-                outputSentence =>
-                {
-                    // Check that the messages that should be sent are equal to what's defined above
-                    Assert.True(outputSentence.Any());
-                    int index = 0;
-                    foreach (var msg in outputSentence)
-                    {
-                        string txt = msg.ToNmeaParameterList();
-                        txt = $"${TalkerId.GlobalPositioningSystem}{msg.SentenceId},{txt}";
-                        Assert.Equal(expectedOutput[index], txt);
-                        index++;
-                    }
-
-                    Assert.Equal(12, index);
-                });
-
+            _autopilot.SentenceCache.MaxDataAge = Timeout.InfiniteTimeSpan;
             ParseSequencesAndAddToCache(inputSequences);
             _autopilot.CalculateNewStatus(0, now);
+
+            for (int i = 0; i < expectedOutput.Length; i++)
+            {
+                string txt = _output[i].ToNmeaParameterList();
+                txt = $"${TalkerId.GlobalPositioningSystem}{_output[i].SentenceId},{txt}";
+                Assert.Equal(expectedOutput[i], txt);
+            }
         }
 
         [Fact]
@@ -148,28 +135,16 @@ namespace Iot.Device.Nmea0183.Tests
                 "$GPRTE,1,1,c,Goto,Origin,R5"
             };
 
-            bool outputReceived = false;
             DateTimeOffset now = new DateTimeOffset(2020, 05, 31, 18, 37, 58, 833, TimeSpan.Zero);
-            _output.Setup(x => x.SendSentences(It.IsNotNull<IEnumerable<NmeaSentence>>())).Callback<IEnumerable<NmeaSentence>>(
-                outputSentence =>
-                {
-                    // Check that the messages that should be sent are equal to what's defined above
-                    Assert.True(outputSentence.Any());
-                    int index = 0;
-                    foreach (var msg in outputSentence)
-                    {
-                        string txt = msg.ToNmeaParameterList();
-                        txt = $"${TalkerId.GlobalPositioningSystem}{msg.SentenceId},{txt}";
-                        Assert.Equal(expectedOutput[index], txt);
-                        index++;
-                    }
-
-                    outputReceived = true;
-                });
 
             ParseSequencesAndAddToCache(inputSequences);
             _autopilot.CalculateNewStatus(0, now);
-            Assert.True(outputReceived);
+            for (int i = 0; i < expectedOutput.Length; i++)
+            {
+                string txt = _output[i].ToNmeaParameterList();
+                txt = $"${TalkerId.GlobalPositioningSystem}{_output[i].SentenceId},{txt}";
+                Assert.Equal(expectedOutput[i], txt);
+            }
         }
 
         [Fact]
@@ -228,26 +203,18 @@ namespace Iot.Device.Nmea0183.Tests
 
             var expectedHere = expectedOutput;
             DateTimeOffset now = new DateTimeOffset(2020, 05, 31, 18, 37, 58, 833, TimeSpan.Zero);
-            _output.Setup(x => x.SendSentences(It.IsNotNull<IEnumerable<NmeaSentence>>())).Callback<IEnumerable<NmeaSentence>>(
-                outputSentence =>
-                {
-                    // Check that the messages that should be sent are equal to what's defined above
-                    Assert.True(outputSentence.Any());
-                    int index = 0;
-                    foreach (var msg in outputSentence)
-                    {
-                        string txt = msg.ToNmeaParameterList();
-                        txt = $"${TalkerId.GlobalPositioningSystem}{msg.SentenceId},{txt}";
-                        Assert.Equal(expectedHere[index], txt);
-                        index++;
-                    }
-                });
 
             ParseSequencesAndAddToCache(inputSequences);
             _autopilot.CalculateNewStatus(0, now);
             Assert.Equal(AutopilotErrorState.DirectGoto, _autopilot.OperationState);
             Assert.Equal("Origin", _autopilot.PreviousWaypoint?.WaypointName);
             Assert.Equal("R4", _autopilot.NextWaypoint?.WaypointName);
+            for (int i = 0; i < expectedHere.Length; i++)
+            {
+                string txt = _output[i].ToNmeaParameterList();
+                txt = $"${TalkerId.GlobalPositioningSystem}{_output[i].SentenceId},{txt}";
+                Assert.Equal(expectedHere[i], txt);
+            }
 
             expectedHere = expectedOutput2;
             ParseSequencesAndAddToCache(inputSequences2);
@@ -255,6 +222,12 @@ namespace Iot.Device.Nmea0183.Tests
             Assert.Equal(AutopilotErrorState.DirectGoto, _autopilot.OperationState);
             Assert.Equal("R4", _autopilot.PreviousWaypoint?.WaypointName);
             Assert.Equal("R5", _autopilot.NextWaypoint?.WaypointName);
+            for (int i = 0; i < expectedHere.Length; i++)
+            {
+                string txt = _output[i].ToNmeaParameterList();
+                txt = $"${TalkerId.GlobalPositioningSystem}{_output[i].SentenceId},{txt}";
+                Assert.Equal(expectedHere[i], txt);
+            }
         }
 
         private void ParseSequencesAndAddToCache(IEnumerable<string> inputSequences)
@@ -266,7 +239,7 @@ namespace Iot.Device.Nmea0183.Tests
                 Assert.Equal(NmeaError.None, error);
                 Assert.NotNull(decoded);
                 var s = decoded.TryGetTypedValue(ref now)!;
-                _autopilot.SentenceCache.Add(_source.Object, s);
+                _autopilot.SendSentence(new LoggingSink("Unused", null), s);
             }
         }
 
@@ -281,40 +254,30 @@ namespace Iot.Device.Nmea0183.Tests
             _autopilot.ActivateRoute(rt);
             SetPositionAndTrack(new GeographicPosition(0.9, 0, 0), Angle.Zero);
 
-            bool outputGenerated = false;
-            _output.Setup(x => x.SendSentences(It.IsNotNull<IEnumerable<NmeaSentence>>())).Callback<IEnumerable<NmeaSentence>>(
-                outputSentence =>
-                {
-                    Assert.True(outputSentence.Any());
-                    outputGenerated = true;
-                });
-
             _autopilot.CalculateNewStatus(0, DateTimeOffset.UtcNow);
             Assert.Equal(AutopilotErrorState.OperatingAsMaster, _autopilot.OperationState);
             Assert.Equal(testRoute[0], _autopilot.NextWaypoint);
-            Assert.True(outputGenerated);
+            Assert.Equal(9, _output.Count);
 
-            outputGenerated = false;
             SetPositionAndTrack(new GeographicPosition(0.9001, 0.001, 0), Angle.FromDegrees(5));
             _autopilot.CalculateNewStatus(1, DateTimeOffset.UtcNow);
 
             Assert.Equal(AutopilotErrorState.OperatingAsMaster, _autopilot.OperationState);
             Assert.Equal(testRoute[0], _autopilot.NextWaypoint);
-            Assert.True(outputGenerated);
+            Assert.Equal(7, _output.Count);
 
             // Run over first waypoint (on the left of the track)
-            outputGenerated = false;
             SetPositionAndTrack(new GeographicPosition(1.0005, -0.001, 0), Angle.FromDegrees(5));
             _autopilot.CalculateNewStatus(2, DateTimeOffset.UtcNow);
 
             Assert.Equal(AutopilotErrorState.OperatingAsMaster, _autopilot.OperationState);
             Assert.Equal(testRoute[1], _autopilot.NextWaypoint);
-            Assert.True(outputGenerated);
+            Assert.Equal(10, _output.Count);
         }
 
         private void SetPositionAndTrack(GeographicPosition position, Angle track)
         {
-            _autopilot.SentenceCache.Add(_source.Object, new RecommendedMinimumNavigationInformation(DateTimeOffset.Now,
+            _autopilot.SendSentence(new LoggingSink("Test", null), new RecommendedMinimumNavigationInformation(DateTimeOffset.Now,
                 position, Speed.FromMetersPerSecond(10), track, Angle.FromDegrees(-2)));
         }
     }

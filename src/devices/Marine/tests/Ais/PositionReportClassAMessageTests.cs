@@ -10,7 +10,7 @@ using Shouldly;
 using UnitsNet;
 using Xunit;
 
-namespace Iot.Device.Nmea0183.Tests.Ais
+namespace Iot.Device.Marine.Tests.Ais
 {
     public class PositionReportClassAMessageTests : MessageTestBase
     {

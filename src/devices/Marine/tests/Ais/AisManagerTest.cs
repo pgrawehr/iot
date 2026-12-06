@@ -19,7 +19,7 @@ using UnitsNet;
 using Xunit;
 using NavigationStatus = Iot.Device.Marine.Ais.NavigationStatus;
 
-namespace Iot.Device.Nmea0183.Tests.Ais
+namespace Iot.Device.Marine.Tests.Ais
 {
     public class AisManagerTest : IDisposable
     {
@@ -196,7 +196,7 @@ namespace Iot.Device.Nmea0183.Tests.Ais
                 if (msg.SentenceId == new SentenceId("VDM") && msg.DateTime.Year > 1970)
                 {
                     // This is a big number that misses some dangerous encounters, but causes the test to end in reasonable time (10s instead of 22s)
-                    if ((msgCount++ % 60) == 0)
+                    if (msgCount++ % 60 == 0)
                     {
                         // Call directly, so our test is deterministic
                         _manager.AisAlarmThreadOperation(msg.DateTime);

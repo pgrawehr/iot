@@ -7,7 +7,7 @@ using Iot.Device.Marine.Sentences;
 using Iot.Device.Marine.Sentences.Nmea2000;
 using Xunit;
 
-namespace Iot.Device.Nmea0183.Tests
+namespace Iot.Device.Marine.Tests
 {
     /// <summary>
     /// Tests for ISO Request (PGN 59904) message

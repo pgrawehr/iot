@@ -13,7 +13,7 @@ using UnitsNet;
 using UnitsNet.Units;
 using Xunit;
 
-namespace Iot.Device.Nmea0183.Tests
+namespace Iot.Device.Marine.Tests
 {
     public class SentenceTests : IDisposable
     {
@@ -226,8 +226,8 @@ namespace Iot.Device.Nmea0183.Tests
                 680, 2.4, 10);
 
             Assert.True(sentence.Valid);
-            Assert.NotEqual(default(TalkerId), sentence.TalkerId);
-            Assert.NotEqual(default(SentenceId), sentence.SentenceId);
+            Assert.NotEqual(default, sentence.TalkerId);
+            Assert.NotEqual(default, sentence.SentenceId);
             Assert.False(string.IsNullOrWhiteSpace(sentence.ToReadableContent()));
         }
 
@@ -745,7 +745,7 @@ namespace Iot.Device.Nmea0183.Tests
                 string output = outSentence.ToString();
 
                 // For convenience, a sentence can also be directly converted to a nmea string. Check that the result is equal.
-                String alternateToString = decoded!.ToNmeaMessage();
+                string alternateToString = decoded!.ToNmeaMessage();
                 Assert.Equal(output, alternateToString);
             }
         }

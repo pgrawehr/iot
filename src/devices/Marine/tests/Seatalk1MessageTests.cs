@@ -11,7 +11,7 @@ using Iot.Device.Seatalk1;
 using UnitsNet;
 using Xunit;
 
-namespace Iot.Device.Nmea0183.Tests
+namespace Iot.Device.Marine.Tests
 {
     public class Seatalk1MessageTests
     {
@@ -43,7 +43,7 @@ namespace Iot.Device.Nmea0183.Tests
             byte[] data = Convert.FromHexString(msg);
             _port.SimulateReceive(data);
             string? line = null;
-            while (line == null || line.Length < ((data.Length * 2) + (data.Length - 1)))
+            while (line == null || line.Length < data.Length * 2 + (data.Length - 1))
             {
                 line = _parser.ReadNextLine();
             }

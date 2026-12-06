@@ -5,7 +5,7 @@ using System;
 using Iot.Device.Marine;
 using Iot.Device.Marine.Sentences;
 
-namespace Iot.Device.Nmea0183.Tests
+namespace Iot.Device.Marine.Tests
 {
     internal class TestSource : NmeaSinkAndSource
     {

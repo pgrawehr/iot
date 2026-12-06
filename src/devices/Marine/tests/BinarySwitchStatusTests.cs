@@ -8,7 +8,7 @@ using Iot.Device.Marine.Sentences;
 using Iot.Device.Marine.Sentences.Nmea2000;
 using Xunit;
 
-namespace Iot.Device.Nmea0183.Tests
+namespace Iot.Device.Marine.Tests
 {
     public class BinarySwitchStatusTests
     {
@@ -121,7 +121,7 @@ namespace Iot.Device.Nmea0183.Tests
 
             for (int i = 0; i < decoded.MaxNumberOfSwitches; i++)
             {
-                SwitchStatus expected = (i == 2 || i == 27) ? SwitchStatus.On : SwitchStatus.Off;
+                SwitchStatus expected = i == 2 || i == 27 ? SwitchStatus.On : SwitchStatus.Off;
                 Assert.Equal(expected, decoded.GetSwitchState(i));
             }
         }

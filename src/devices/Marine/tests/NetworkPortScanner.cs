@@ -12,7 +12,7 @@ using System.Net;
 using System.Text;
 using Xunit;
 
-namespace Iot.Device.Nmea0183.Tests
+namespace Iot.Device.Marine.Tests
 {
     /// <summary>
     /// This class helps finding a free network port for a test.
@@ -32,7 +32,7 @@ namespace Iot.Device.Nmea0183.Tests
             var portNumber = startPortNumber;
             try
             {
-                while (portNumber < UInt16.MaxValue - 1)
+                while (portNumber < ushort.MaxValue - 1)
                 {
                     if (IsPortAvailable(portNumber))
                     {
@@ -45,7 +45,7 @@ namespace Iot.Device.Nmea0183.Tests
             catch (SocketException)
             {
                 // The above approach didn't work, try alternate
-                while (portNumber < UInt16.MaxValue - 1)
+                while (portNumber < ushort.MaxValue - 1)
                 {
                     if (IsPortAvailableViaOpeningSocket(portNumber))
                     {

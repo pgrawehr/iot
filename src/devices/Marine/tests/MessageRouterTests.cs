@@ -11,7 +11,7 @@ using Moq;
 using UnitsNet;
 using Xunit;
 
-namespace Iot.Device.Nmea0183.Tests
+namespace Iot.Device.Marine.Tests
 {
     public sealed class MessageRouterTests : IDisposable
     {

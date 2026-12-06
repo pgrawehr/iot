@@ -8,7 +8,7 @@ using System.IO.Ports;
 using Iot.Device.Marine;
 using Iot.Device.Seatalk1;
 
-namespace Iot.Device.Nmea0183.Tests
+namespace Iot.Device.Marine.Tests
 {
     /// <summary>
     /// In-memory serial port fake for tests using <see cref="Seatalk1Parser"/>.

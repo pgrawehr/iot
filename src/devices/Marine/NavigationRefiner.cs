@@ -16,19 +16,21 @@ using UnitsNet;
 namespace Iot.Device.Marine
 {
     /// <summary>
-    /// This class optimizes the navigation sequences, given an input and an output stream.
+    /// This class optimizes the navigation sequences
     /// Depending on the input, it either refines the sequences to a higher resolution (many navigation programs will e.g. only
     /// output XTE messages with a cross track error accuracy of 0.1nm, which is useless for precise navigation) or create the
     /// sequences based on input waypoints.
     /// It can be used to control an autopilot, or to feed a display with more accurate navigation data.
     /// </summary>
-    // TODO: This should derive from NmeaComponent.
-    public sealed class NavigationRefiner : IDisposable
+    public sealed class NavigationRefiner : NmeaComponent
     {
         // Every nth iteration log the output (i.e. no route. This will repeat frequently, since normally
         // a specific state rests for longer)
         private const int LogSkip = 50;
-        private readonly NmeaSinkAndSource _output;
+
+        private readonly string? _sourceInterface;
+        private readonly TalkerId _outgoingTalkerId;
+
         private readonly TimeSpan _loopTime = TimeSpan.FromMilliseconds(200);
         private readonly SentenceCache _cache;
         private readonly bool _ownsCache;
@@ -55,18 +57,22 @@ namespace Iot.Device.Marine
         private List<string> _waypointsUsedInRmb;
 
         /// <summary>
-        /// This class can control an autopilot, given an external input (of mainly WPT and RTE sentences)
+        /// Create an instance of this class.
         /// </summary>
-        /// <param name="input">Input stream (GPS device and plotter)</param>
-        /// <param name="output">Output stream (emits rmb, xte, vtg, bwc, bod)</param>
+        /// <param name="sourceInterface">Source interface name (expecting a GPS device). Can be null to take whatever is fed into this component.
+        /// Set this to an empty string to ignore the input (e.g. when the sentence cache is shared and filled by another component)</param>
+        /// <param name="interfaceName">Interface name used as source for what this component generates</param>
+        /// <param name="outgoingTalkerId">Outgoing talker ID</param>
         /// <param name="cache">Sentence cache, optional</param>
-        public NavigationRefiner(NmeaSinkAndSource input, NmeaSinkAndSource output, SentenceCache? cache = null)
+        public NavigationRefiner(string? sourceInterface, string interfaceName, TalkerId outgoingTalkerId, SentenceCache? cache = null)
+            : base(interfaceName)
         {
-            _output = output;
+            _sourceInterface = sourceInterface;
+            _outgoingTalkerId = outgoingTalkerId;
             if (cache == null)
             {
                 _ownsCache = true;
-                _cache = new SentenceCache(input);
+                _cache = new SentenceCache(null);
             }
             else
             {
@@ -180,7 +186,7 @@ namespace Iot.Device.Marine
         /// <summary>
         /// Starts the processing thread
         /// </summary>
-        public void Start()
+        public override void StartDecode()
         {
             if (_threadRunning)
             {
@@ -196,7 +202,7 @@ namespace Iot.Device.Marine
         /// <summary>
         /// Stops the processing thread.
         /// </summary>
-        public void Stop()
+        public override void StopDecode()
         {
             if (_updateThread != null)
             {
@@ -230,6 +236,17 @@ namespace Iot.Device.Marine
             {
                 _logger.LogWarning(msg);
             }
+        }
+
+        /// <inheritdoc/>
+        protected override void ProcessInputSentence(NmeaSinkAndSource source, NmeaSentence sentence)
+        {
+            if (_sourceInterface != null && source.InterfaceName != _sourceInterface)
+            {
+                return;
+            }
+
+            SentenceCache.Add(source, sentence);
         }
 
         /// <summary>
@@ -507,7 +524,11 @@ namespace Iot.Device.Marine
                     }
                 }
 
-                _output.SendSentences(sentencesToSend);
+                foreach (var sentence in sentencesToSend)
+                {
+                    sentence.TalkerId = _outgoingTalkerId;
+                    DispatchSentenceEvents(sentence);
+                }
             }
         }
 
@@ -625,14 +646,6 @@ namespace Iot.Device.Marine
             wpt = waypoints;
             rte = route;
             return true;
-        }
-
-        /// <summary>
-        /// Stops and disposes the component
-        /// </summary>
-        public void Dispose()
-        {
-            Stop();
         }
     }
 }

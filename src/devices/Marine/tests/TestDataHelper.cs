@@ -7,7 +7,7 @@ using System.IO;
 using System.Linq;
 using System.Resources;
 
-namespace Iot.Device.Nmea0183.Tests
+namespace Iot.Device.Marine.Tests
 {
     internal static class TestDataHelper
     {
