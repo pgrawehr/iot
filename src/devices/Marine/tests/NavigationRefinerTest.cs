@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using Iot.Device.Common;
 using Iot.Device.Marine.Components;
@@ -166,7 +167,7 @@ namespace Iot.Device.Marine.Tests
             {
                 // Message set after switching legs
                 "$GPBOD,244.8,T,242.9,M,R5,",
-                "$GPRMB,A,0.50,L,Origin,R5,4728.8250,N,00930.0000,E,0.737,201.6,-1.7,V,D",
+                "$GPRMB,A,0.50,L,Origin,R5,4728.8250,N,00930.2000,E,0.737,201.6,-1.7,V,D",
                 "$GPRMC,115615.000,A,4730.49810,N,00930.39910,E,1.600,38.500,240520,1.900,E,D",
                 "$HCHDG,30.9,,,1.9,E",
                 "$GPXTE,A,A,0.400,L,N,D",
@@ -191,14 +192,14 @@ namespace Iot.Device.Marine.Tests
             string[] expectedOutput2 =
             {
                 // This becomes the origin, so cross track error is 0
-                "$GPRMB,A,0.259,L,R4,R5,4728.82500,N,00930.00000,E,1.696,189.2,-1.4,V,D",
-                "$GPXTE,A,A,0.259,L,N,D",
+                "$GPRMB,A,0.000,R,Origin,R5,4728.82500,N,00930.20000,E,1.679,184.6,-1.3,V,D",
+                "$GPXTE,A,A,0.000,R,N,D",
                 "$GPVTG,38.5,T,36.6,M,1.6,N,3.0,K,A",
-                "$GPBWC,183759.833,4728.82500,N,00930.00000,E,189.2,T,187.3,M,1.696,N,R5,D",
-                "$GPBOD,0.4,T,358.5,M,R5,R4",
-                "$GPWPL,4729.49810,N,00930.39910,E,R4",
-                "$GPWPL,4728.81500,N,00929.99990,E,R5",
-                "$GPRTE,1,1,c,Goto,R4,R5"
+                "$GPBWC,183759.833,4728.82500,N,00930.20000,E,184.6,T,182.7,M,1.679,N,R5,D",
+                "$GPBOD,184.6,T,182.7,M,R5,Origin",
+                "$GPWPL,4730.49810,N,00930.39910,E,Origin",
+                "$GPWPL,4728.82500,N,00930.20000,E,R5",
+                "$GPRTE,1,1,c,Goto,Origin,R5"
             };
 
             var expectedHere = expectedOutput;
@@ -216,11 +217,13 @@ namespace Iot.Device.Marine.Tests
                 Assert.Equal(expectedHere[i], txt);
             }
 
+            _output.Clear();
+
             expectedHere = expectedOutput2;
             ParseSequencesAndAddToCache(inputSequences2);
-            _autopilot.CalculateNewStatus(1, now + TimeSpan.FromSeconds(1));
+            _autopilot.CalculateNewStatus(2, now + TimeSpan.FromSeconds(1));
             Assert.Equal(AutopilotErrorState.DirectGoto, _autopilot.OperationState);
-            Assert.Equal("R4", _autopilot.PreviousWaypoint?.WaypointName);
+            Assert.Equal("Origin", _autopilot.PreviousWaypoint?.WaypointName);
             Assert.Equal("R5", _autopilot.NextWaypoint?.WaypointName);
             for (int i = 0; i < expectedHere.Length; i++)
             {
@@ -264,7 +267,7 @@ namespace Iot.Device.Marine.Tests
 
             Assert.Equal(AutopilotErrorState.OperatingAsMaster, _autopilot.OperationState);
             Assert.Equal(testRoute[0], _autopilot.NextWaypoint);
-            Assert.Equal(7, _output.Count);
+            Assert.Equal(14, _output.Count);
 
             // Run over first waypoint (on the left of the track)
             SetPositionAndTrack(new GeographicPosition(1.0005, -0.001, 0), Angle.FromDegrees(5));
@@ -272,7 +275,8 @@ namespace Iot.Device.Marine.Tests
 
             Assert.Equal(AutopilotErrorState.OperatingAsMaster, _autopilot.OperationState);
             Assert.Equal(testRoute[1], _autopilot.NextWaypoint);
-            Assert.Equal(10, _output.Count);
+            Assert.Equal(23, _output.Count);
+            Assert.Contains(_output, x => x.SentenceId == RoutePart.Id);
         }
 
         private void SetPositionAndTrack(GeographicPosition position, Angle track)
