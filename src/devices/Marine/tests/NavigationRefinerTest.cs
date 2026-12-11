@@ -101,6 +101,8 @@ namespace Iot.Device.Marine.Tests
             for (int i = 0; i < expectedOutput.Length; i++)
             {
                 string txt = _output[i].ToNmeaParameterList();
+                Assert.StartsWith("$EC", _output[i].ToNmeaMessage());
+                // Recombine message to make comparison easier
                 txt = $"${TalkerId.GlobalPositioningSystem}{_output[i].SentenceId},{txt}";
                 Assert.Equal(expectedOutput[i], txt);
             }

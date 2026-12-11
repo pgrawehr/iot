@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text;
 using Iot.Device.Common;
 
 namespace Iot.Device.Marine.Sentences.Nmea0183
@@ -26,36 +27,21 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
         /// </summary>
         public GpsQuality Status { get; private set; }
 
-        private double? _latitude;
-        private CardinalDirection? _latitudeTurn;
-
-        private double? _longitude;
-        private CardinalDirection? _longitudeTurn;
-
-        /// <summary>
-        /// Latitude in degrees. Positive value means north, negative means south.
-        /// </summary>
-        /// <value>Value of latitude in degrees or null when value is not provided</value>
-        public double? LatitudeDegrees
-        {
-            get => RecommendedMinimumNavigationInformation.Nmea0183ToDegrees(_latitude, _latitudeTurn);
-        }
-
-        /// <summary>
-        /// Longitude in degrees. Positive value means east, negative means west.
-        /// </summary>
-        /// <value>Value of longitude in degrees or null when value is not provided</value>
-        public double? LongitudeDegrees
-        {
-            get => RecommendedMinimumNavigationInformation.Nmea0183ToDegrees(_longitude, _longitudeTurn);
-        }
-
         /// <summary>
         /// Position
         /// </summary>
         public GeographicPosition Position
         {
             get;
+        }
+
+        /// <summary>
+        /// Number of digits to use to print the position in the NMEA0183 message
+        /// </summary>
+        public int PositionDigits
+        {
+            get;
+            set;
         }
 
         /// <summary>
@@ -76,6 +62,7 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
             : base(talkerId, Id, time)
         {
             IEnumerator<string> field = fields.GetEnumerator();
+            PositionDigits = 5;
 
             double? lat = ReadValue(field);
             CardinalDirection? latTurn = (CardinalDirection?)ReadChar(field);
@@ -88,42 +75,40 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
 
             DateTimeOffset dateTime;
             dateTime = ParseDateTime(time, timeString);
-            Position = new GeographicPosition();
 
             DateTime = dateTime;
             if (gpsStatus == "A")
             {
-                _latitude = lat;
-                _latitudeTurn = latTurn;
-                _longitude = lon;
-                _longitudeTurn = lonTurn;
-
-                if (_latitude != null && _longitude != null)
+                if (lat != null && lon != null)
                 {
                     Valid = true;
-                    double latitudeDegrees = RecommendedMinimumNavigationInformation.Nmea0183ToDegrees(_latitude, _latitudeTurn).GetValueOrDefault(0);
-                    double longitudeDegrees = RecommendedMinimumNavigationInformation.Nmea0183ToDegrees(_longitude, _longitudeTurn).GetValueOrDefault(0);
+                    double latitudeDegrees = RecommendedMinimumNavigationInformation.Nmea0183ToDegrees(lat, latTurn).GetValueOrDefault(0);
+                    double longitudeDegrees = RecommendedMinimumNavigationInformation.Nmea0183ToDegrees(lon, lonTurn).GetValueOrDefault(0);
                     Position = new GeographicPosition(latitudeDegrees, longitudeDegrees, 0);
                 }
                 else
                 {
                     // No improvement over RMC if these are not all valid
+                    Position = new GeographicPosition();
                     Valid = false;
                 }
+            }
+            else
+            {
+                Position = new GeographicPosition();
+                Valid = false;
             }
         }
 
         /// <summary>
         /// See <see cref="NmeaSentence"/> for constructor usage
         /// </summary>
-        public PositionFastUpdate(
-        DateTimeOffset dateTime, GeographicPosition position)
+        public PositionFastUpdate(DateTimeOffset dateTime, GeographicPosition position)
         : base(OwnTalkerId, Id, dateTime)
         {
             position = position.NormalizeLongitudeTo180Degrees();
-            (_latitude, _latitudeTurn) = RecommendedMinimumNavigationInformation.DegreesToNmea0183(position.Latitude, true);
-            (_longitude, _longitudeTurn) = RecommendedMinimumNavigationInformation.DegreesToNmea0183(position.Longitude, false);
             Position = position;
+            PositionDigits = 5;
             Valid = true;
         }
 
@@ -135,23 +120,21 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
         /// <inheritdoc />
         public override string ToNmeaParameterList()
         {
-            // seems nullable don't interpolate well
-            string lat = _latitude.HasValue ? _latitude.Value.ToString("0000.00000", CultureInfo.InvariantCulture) : string.Empty;
-            string latTurn = _latitudeTurn.HasValue ? $"{(char)_latitudeTurn.Value}" : string.Empty;
-            string lon = _longitude.HasValue ? _longitude.Value.ToString("00000.00000", CultureInfo.InvariantCulture) : string.Empty;
-            string lonTurn = _longitudeTurn.HasValue ? $"{(char)_longitudeTurn.Value}" : string.Empty;
+            StringBuilder b = new StringBuilder();
+            RecommendedMinimumNavigationInformation.DegreesToNmea0183(Position.Latitude, true, PositionDigits, b);
+            RecommendedMinimumNavigationInformation.DegreesToNmea0183(Position.Longitude, false, PositionDigits, b);
             string time = Valid ? DateTime.ToString("HHmmss.fff", CultureInfo.InvariantCulture) : string.Empty;
-
-            return FormattableString.Invariant($"{lat},{latTurn},{lon},{lonTurn},{time},A,D");
+            b.Append(time);
+            b.Append(",A,D");
+            return b.ToString();
         }
 
         /// <inheritdoc />
         public override string ToReadableContent()
         {
-            if (LatitudeDegrees.HasValue && LongitudeDegrees.HasValue)
+            if (Position.ContainsValidPosition())
             {
-                GeographicPosition position = new GeographicPosition(LatitudeDegrees.Value, LongitudeDegrees.Value, 0);
-                return $"Position: {position}";
+                return $"Position: {Position}";
             }
 
             return "Position unknown";

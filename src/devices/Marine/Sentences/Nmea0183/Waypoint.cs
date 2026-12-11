@@ -31,6 +31,7 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
         {
             Position = position ?? throw new ArgumentNullException(nameof(position));
             Name = name;
+            PositionDigits = 5;
             Valid = true;
         }
 
@@ -52,6 +53,7 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
 
             Position = new GeographicPosition();
             Name = string.Empty;
+            PositionDigits = 5;
             double? wayPointLatitude = ReadValue(field);
             CardinalDirection? wayPointHemisphere = (CardinalDirection?)ReadChar(field);
             double? wayPointLongitude = ReadValue(field);
@@ -96,6 +98,15 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
         }
 
         /// <summary>
+        /// Number of digits in the position format
+        /// </summary>
+        public int PositionDigits
+        {
+            get;
+            set;
+        }
+
+        /// <summary>
         /// Presents this message as output
         /// </summary>
         public override string ToNmeaParameterList()
@@ -103,27 +114,8 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
             if (Valid)
             {
                 StringBuilder b = new StringBuilder();
-                double? degrees;
-                CardinalDirection? direction;
-                (degrees, direction) = RecommendedMinimumNavigationInformation.DegreesToNmea0183(Position.Latitude, true);
-                if (degrees.HasValue && direction.HasValue)
-                {
-                    b.AppendFormat(CultureInfo.InvariantCulture, "{0:0000.00000},{1},", degrees.Value, (char)direction);
-                }
-                else
-                {
-                    b.Append(",,");
-                }
-
-                (degrees, direction) = RecommendedMinimumNavigationInformation.DegreesToNmea0183(Position.Longitude, false);
-                if (degrees.HasValue && direction.HasValue)
-                {
-                    b.AppendFormat(CultureInfo.InvariantCulture, "{0:00000.00000},{1},", degrees.Value, (char)direction);
-                }
-                else
-                {
-                    b.Append(",,");
-                }
+                RecommendedMinimumNavigationInformation.DegreesToNmea0183(Position.Latitude, true, PositionDigits, b);
+                RecommendedMinimumNavigationInformation.DegreesToNmea0183(Position.Longitude, false, PositionDigits, b);
 
                 b.Append(Name);
                 return b.ToString();

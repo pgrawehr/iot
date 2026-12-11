@@ -16,7 +16,9 @@ namespace Iot.Device.Marine
 {
     /// <summary>
     /// Represents NMEA0183 talker sentence (basically just a string with a talker id and a sentence id, plus a list of fields
-    /// before decoding into a typed object). This is the raw representation of a sentence, before parsing it into a typed object.
+    /// before decoding into a typed object).
+    /// This is the raw representation of a sentence, before parsing it into a typed object and is therefore mostly used as
+    /// intermediate class during parsing. User code should not need to use this type.
     /// </summary>
     public class TalkerSentence
     {

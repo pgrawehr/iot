@@ -41,6 +41,7 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
             : base(talkerId, Id, time)
         {
             IEnumerator<string> field = fields.GetEnumerator();
+            PositionDigits = 5;
             PreviousWayPointName = string.Empty;
             NextWayPointName = string.Empty;
             NextWayPoint = new GeographicPosition();
@@ -122,6 +123,7 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
             bool arrived)
         : base(OwnTalkerId, Id, dateTime)
         {
+            PositionDigits = 5;
             CrossTrackError = crossTrackError;
             PreviousWayPointName = previousWayPointName;
             NextWayPointName = nextWayPointName;
@@ -202,6 +204,15 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
             get;
         }
 
+        /// <summary>
+        /// Number of digits in the position format
+        /// </summary>
+        public int PositionDigits
+        {
+            get;
+            set;
+        }
+
         /// <inheritdoc />
         public override string ToNmeaParameterList()
         {
@@ -220,39 +231,10 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
 
                 b.AppendFormat(CultureInfo.InvariantCulture, "{0},{1},", PreviousWayPointName, NextWayPointName);
 
-                double? degrees = null;
-                CardinalDirection? direction = null;
-                if (NextWayPoint != null)
-                {
-                    (degrees, direction) =
-                        RecommendedMinimumNavigationInformation.DegreesToNmea0183(NextWayPoint.Latitude, true);
-                }
-
-                if (degrees.HasValue && direction.HasValue)
-                {
-                    b.AppendFormat(CultureInfo.InvariantCulture, "{0:0000.00000},{1},", degrees.Value, (char)direction);
-                }
-                else
-                {
-                    b.Append(",,");
-                }
-
-                degrees = null;
-                direction = null;
-                if (NextWayPoint != null)
-                {
-                    (degrees, direction) =
-                        RecommendedMinimumNavigationInformation.DegreesToNmea0183(NextWayPoint.Longitude, false);
-                }
-
-                if (degrees.HasValue && direction.HasValue)
-                {
-                    b.AppendFormat(CultureInfo.InvariantCulture, "{0:00000.00000},{1},", degrees.Value, (char)direction);
-                }
-                else
-                {
-                    b.Append(",,");
-                }
+                RecommendedMinimumNavigationInformation.DegreesToNmea0183(NextWayPoint?.Latitude, true, PositionDigits,
+                    b);
+                RecommendedMinimumNavigationInformation.DegreesToNmea0183(NextWayPoint?.Longitude, false, PositionDigits,
+                    b);
 
                 if (DistanceToWayPoint.HasValue)
                 {

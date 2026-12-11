@@ -604,6 +604,7 @@ namespace Iot.Device.Marine.Tests
         [InlineData("$PGRME,3.0,M,3.0,M,4.2,M*28")]
         [InlineData("$YDVLW,6613.611,N,6613.567,N*52")]
         [InlineData("$PCDIN,01F211,00000000,02,00001026020000FF*20")]
+        [InlineData("$GPGLL,5420.39260,N,01339.80150,E,070148.000,A,D*5F")]
         public void SentenceRoundTrip(string input)
         {
             var inSentence = TalkerSentence.FromSentenceString(input, out var error);

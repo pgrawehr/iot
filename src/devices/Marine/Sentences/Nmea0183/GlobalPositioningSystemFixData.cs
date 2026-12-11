@@ -4,7 +4,9 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text;
 using Iot.Device.Common;
+using Microsoft.Extensions.Primitives;
 
 namespace Iot.Device.Marine.Sentences.Nmea0183
 {
@@ -33,30 +35,6 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
         /// GPS quality. The position is valid when this does not return <see cref="GpsQuality.NoFix"/>
         /// </summary>
         public GpsQuality Status { get; private set; }
-
-        private double? _latitude;
-        private CardinalDirection? _latitudeTurn;
-
-        private double? _longitude;
-        private CardinalDirection? _longitudeTurn;
-
-        /// <summary>
-        /// Latitude in degrees. Positive value means north, negative means south.
-        /// </summary>
-        /// <value>Value of latitude in degrees or null when value is not provided</value>
-        public double? LatitudeDegrees
-        {
-            get => RecommendedMinimumNavigationInformation.Nmea0183ToDegrees(_latitude, _latitudeTurn);
-        }
-
-        /// <summary>
-        /// Longitude in degrees. Positive value means east, negative means west.
-        /// </summary>
-        /// <value>Value of longitude in degrees or null when value is not provided</value>
-        public double? LongitudeDegrees
-        {
-            get => RecommendedMinimumNavigationInformation.Nmea0183ToDegrees(_longitude, _longitudeTurn);
-        }
 
         /// <summary>
         /// Undulation value reported. This is the difference between the geodetic and the elipsoid height at the current location and
@@ -105,15 +83,24 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
             get;
         }
 
+        /// <summary>
+        /// Accuracy of the position output
+        /// </summary>
+        public int PositionDigits
+        {
+            get;
+            set;
+        }
+
         /// <inheritdoc />
         public override string ToNmeaParameterList()
         {
-            // seems nullable don't interpolate well
+            StringBuilder b = new StringBuilder();
             string time = Valid ? DateTime.ToString("HHmmss.fff", CultureInfo.InvariantCulture) : string.Empty;
-            string lat = _latitude.HasValue ? _latitude.Value.ToString("0000.00000", CultureInfo.InvariantCulture) : string.Empty;
-            string latTurn = _latitudeTurn.HasValue ? $"{(char)_latitudeTurn.Value}" : string.Empty;
-            string lon = _longitude.HasValue ? _longitude.Value.ToString("00000.00000", CultureInfo.InvariantCulture) : string.Empty;
-            string lonTurn = _longitudeTurn.HasValue ? $"{(char)_longitudeTurn.Value}" : string.Empty;
+            b.Append(time);
+            b.Append(',');
+            RecommendedMinimumNavigationInformation.DegreesToNmea0183(Position.Latitude, true, PositionDigits, b);
+            RecommendedMinimumNavigationInformation.DegreesToNmea0183(Position.Longitude, false, PositionDigits, b);
             string quality = ((int)Status).ToString(CultureInfo.InvariantCulture);
             string numSats = NumberOfSatellites.ToString(CultureInfo.InvariantCulture);
             string geoidElevation = GeoidAltitude.HasValue
@@ -123,8 +110,9 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
             string undulation = Undulation.HasValue
                 ? Undulation.Value.ToString("F1", CultureInfo.InvariantCulture)
                 : string.Empty;
+            b.Append($"{quality},{numSats},{hdop},{geoidElevation},M,{undulation},M,,");
 
-            return FormattableString.Invariant($"{time},{lat},{latTurn},{lon},{lonTurn},{quality},{numSats},{hdop},{geoidElevation},M,{undulation},M,,");
+            return b.ToString();
         }
 
         /// <summary>
@@ -145,6 +133,7 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
             : base(talkerId, Id, time)
         {
             IEnumerator<string> field = fields.GetEnumerator();
+            PositionDigits = 5;
 
             string timeString = ReadString(field);
             double? lat = ReadValue(field);
@@ -170,29 +159,25 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
 
             DateTime = dateTime;
             Status = (GpsQuality)gpsStatus.GetValueOrDefault(0);
-            _latitude = lat;
-            _latitudeTurn = latTurn;
-            _longitude = lon;
-            _longitudeTurn = lonTurn;
             Undulation = undulation;
             GeoidAltitude = geoidHeight;
             EllipsoidAltitude = geoidHeight + undulation;
             Hdop = hdop.GetValueOrDefault(99);
             NumberOfSatellites = numberOfSatellites.GetValueOrDefault(0);
 
-            if (_latitude != null && _longitude != null && GeoidAltitude != null && Undulation != null &&
+            if (lat != null && lon != null && GeoidAltitude != null && Undulation != null &&
                 unitOfHeight.HasValue && unitOfUndulation.HasValue)
             {
                 Valid = true;
-                double latitudeDegrees = RecommendedMinimumNavigationInformation.Nmea0183ToDegrees(_latitude, _latitudeTurn).GetValueOrDefault(0);
-                double longitudeDegrees = RecommendedMinimumNavigationInformation.Nmea0183ToDegrees(_longitude, _longitudeTurn).GetValueOrDefault(0);
+                double latitudeDegrees = RecommendedMinimumNavigationInformation.Nmea0183ToDegrees(lat, latTurn).GetValueOrDefault(0);
+                double longitudeDegrees = RecommendedMinimumNavigationInformation.Nmea0183ToDegrees(lon, lonTurn).GetValueOrDefault(0);
                 Position = new GeographicPosition(latitudeDegrees, longitudeDegrees, EllipsoidAltitude.GetValueOrDefault(0));
             }
-            else if (_latitude != null && _longitude != null)
+            else if (lat != null && lon != null)
             {
                 Valid = true;
-                double latitudeDegrees = RecommendedMinimumNavigationInformation.Nmea0183ToDegrees(_latitude, _latitudeTurn).GetValueOrDefault(0);
-                double longitudeDegrees = RecommendedMinimumNavigationInformation.Nmea0183ToDegrees(_longitude, _longitudeTurn).GetValueOrDefault(0);
+                double latitudeDegrees = RecommendedMinimumNavigationInformation.Nmea0183ToDegrees(lat, latTurn).GetValueOrDefault(0);
+                double longitudeDegrees = RecommendedMinimumNavigationInformation.Nmea0183ToDegrees(lon, lonTurn).GetValueOrDefault(0);
                 Position = new GeographicPosition(latitudeDegrees, longitudeDegrees, 0);
                 EllipsoidAltitude = GeoidAltitude = Undulation = null;
             }
@@ -222,10 +207,9 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
             int numberOfSatellites)
         : base(OwnTalkerId, Id, dateTime)
         {
+            PositionDigits = 5;
             Status = status;
             position = position.NormalizeLongitudeTo180Degrees();
-            (_latitude, _latitudeTurn) = RecommendedMinimumNavigationInformation.DegreesToNmea0183(position.Latitude, true);
-            (_longitude, _longitudeTurn) = RecommendedMinimumNavigationInformation.DegreesToNmea0183(position.Longitude, false);
             EllipsoidAltitude = position.EllipsoidalHeight;
             Position = position;
             GeoidAltitude = geoidAltitude;
@@ -238,15 +222,13 @@ namespace Iot.Device.Marine.Sentences.Nmea0183
         /// <inheritdoc />
         public override string ToReadableContent()
         {
-            if (LatitudeDegrees.HasValue && LongitudeDegrees.HasValue && EllipsoidAltitude.HasValue)
+            if (Position.ContainsValidPosition() && EllipsoidAltitude.HasValue)
             {
-                GeographicPosition position = new GeographicPosition(LatitudeDegrees.Value, LongitudeDegrees.Value, EllipsoidAltitude.Value);
-                return $"Position with height: {position}";
+                return $"Position with height: {Position}";
             }
-            else if (LatitudeDegrees.HasValue && LongitudeDegrees.HasValue)
+            else if (Position.ContainsValidPosition())
             {
-                GeographicPosition position = new GeographicPosition(LatitudeDegrees.Value, LongitudeDegrees.Value, 0);
-                return $"Position (no valid height): {position}";
+                return $"Position (no valid height): {Position}";
             }
 
             return "Position unknown";
