@@ -10,8 +10,6 @@ using System.Linq;
 using System.Threading;
 using Iot.Device.Marine.Sentences;
 using Iot.Device.Marine.Sentences.Seatalk1;
-
-using Iot.Device.Seatalk1;
 using Microsoft.Extensions.Logging;
 
 namespace Iot.Device.Marine

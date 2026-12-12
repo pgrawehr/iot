@@ -6,7 +6,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Ports;
 using Iot.Device.Marine;
-using Iot.Device.Seatalk1;
 
 namespace Iot.Device.Marine.Tests
 {

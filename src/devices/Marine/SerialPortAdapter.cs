@@ -1,12 +1,10 @@
 ﻿// Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
 
-using System;
 using System.IO;
 using System.IO.Ports;
-using Iot.Device.Marine;
 
-namespace Iot.Device.Seatalk1
+namespace Iot.Device.Marine
 {
     /// <summary>
     /// Default <see cref="ISerialPort"/> implementation backed by <see cref="SerialPort"/>.

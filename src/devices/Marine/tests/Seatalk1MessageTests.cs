@@ -7,7 +7,6 @@ using System.Linq;
 using Iot.Device.Marine;
 using Iot.Device.Marine.Sentences;
 using Iot.Device.Marine.Sentences.Seatalk1;
-using Iot.Device.Seatalk1;
 using UnitsNet;
 using Xunit;
 
