@@ -18,13 +18,16 @@ using Iot.Device.Graphics;
 using Iot.Device.Graphics.SkiaSharpAdapter;
 using Iot.Device.Gui;
 using Iot.Device.Ili934x;
+using Iot.Device.Ili934x.Samples;
 using Iot.Device.M5Stack;
-using Iot.Device.Nmea0183;
-using Iot.Device.Nmea0183.Sentences;
+using Iot.Device.Marine;
+using Iot.Device.Marine.Sentences;
+using Iot.Device.Marine.Sentences.Nmea0183;
+using Iot.Device.Marine.Sentences.Nmea2000;
 using UnitsNet;
 using UnitsNet.Units;
 
-namespace Iot.Device.Ili934x.Samples
+namespace M5StackRemoteDisplay
 {
     internal sealed class RemoteControl : IDisposable
     {
@@ -96,7 +99,7 @@ namespace Iot.Device.Ili934x.Samples
             _cache = new SentenceCache(_messageRouter);
             _positionProvider = new PositionProvider(_cache);
 
-            _autopilotController = new NavigationRefiner(_messageRouter, _messageRouter, _cache);
+            _autopilotController = new NavigationRefiner(null, "NavigationRefiner", TalkerId.ElectronicChartDisplayAndInformationSystem, _cache);
 
             _messageRouter.AddEndPoint(_tcpClient);
 
@@ -104,7 +107,7 @@ namespace Iot.Device.Ili934x.Samples
             _messageRouter.AddFilterRule(new FilterRule(_tcpClient.InterfaceName, TalkerId.Any, SentenceId.Any, new List<string>() { _messageRouter.InterfaceName },
                 false, true));
             // Anything from the local sink (typically output from the Autopilot controller) is only cached for later reuse
-            _messageRouter.AddFilterRule(new FilterRule(_messageRouter.InterfaceName, TalkerId.ElectronicChartDisplayAndInformationSystem, SentenceId.Any,
+            _messageRouter.AddFilterRule(new FilterRule("*", TalkerId.ElectronicChartDisplayAndInformationSystem, SentenceId.Any,
                 new List<string>(), (source, destination, before) =>
                 {
                     _cache.Add(source, before);

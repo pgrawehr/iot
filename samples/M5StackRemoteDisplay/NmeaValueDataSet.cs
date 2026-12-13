@@ -7,11 +7,12 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Iot.Device.Nmea0183;
+using Iot.Device.Marine;
+using M5StackRemoteDisplay;
 using UnitsNet;
 using UnitsNet.Units;
 
-namespace Iot.Device.Ili934x.Samples
+namespace M5StackRemoteDisplay
 {
     internal class NmeaValueDataSet : NmeaDataSet
     {

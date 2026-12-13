@@ -13,17 +13,14 @@ using System.Linq;
 using System.Net;
 using System.Net.Sockets;
 using System.Threading;
-using System.Threading.Tasks;
 using CommandLine;
 using Iot.Device.Arduino;
-using Iot.Device.Axp192;
 using Iot.Device.Common;
 using Iot.Device.Ft4222;
-using Iot.Device.Graphics;
 using Iot.Device.Graphics.SkiaSharpAdapter;
 using Iot.Device.Gui;
-using Iot.Device.Ili934x;
 using Iot.Device.M5Stack;
+using M5StackRemoteDisplay;
 using UnitsNet;
 
 namespace Iot.Device.Ili934x.Samples
