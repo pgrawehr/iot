@@ -117,10 +117,6 @@ namespace Iot.Device.Marine.Components
         /// </summary>
         /// <param name="source">The source</param>
         /// <param name="sentence">The sentence to send</param>
-        /// <remarks>
-        /// This sends out a message when it is valid and it is a $STALK message and this instance is not the source. Or when the
-        /// message is valid and one of the supported messages to send as specified in <see cref="SentencesToTranslate"/>.
-        /// </remarks>
         protected override void ProcessInputSentence(NmeaSinkAndSource source, NmeaSentence sentence)
         {
             if (sentence.Valid == false)
